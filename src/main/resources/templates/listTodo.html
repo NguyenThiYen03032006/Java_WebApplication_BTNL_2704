@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="#{title}"></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+
+    <!-- đổi ngôn ngữ -->
+    <div class="text-right">
+        <a href="?lang=vi">VI</a> | <a href="?lang=en">EN</a>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0" th:text="#{title}"></h2>
+        <a class="btn btn-primary" th:href="@{/todos/form}" th:text="#{add}"></a>
+    </div>
+
+    <div th:if="${message}" class="alert alert-success">
+        <span th:text="${message}"></span>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h4>
+                <span th:text="#{owner}"></span>:
+                <span th:text="${ownerName}"></span>
+            </h4>
+
+            <h5 class="mb-3" th:text="#{list}"></h5>
+
+            <table class="table table-bordered">
+                <thead class="thead-dark">
+                <tr>
+                    <th>ID</th>
+                    <th th:text="#{content}"></th>
+                    <th th:text="#{dueDate}"></th>
+                    <th th:text="#{status}"></th>
+                    <th th:text="#{priority}"></th>
+                    <th th:text="#{action}"></th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:if="${#lists.isEmpty(todos)}">
+                    <td colspan="6" class="text-center text-muted"
+                        th:text="#{empty}">
+                    </td>
+                </tr>
+
+                <tr th:each="t : ${todos}">
+                    <td th:text="${t.id}"></td>
+                    <td th:text="${t.content}"></td>
+                    <td th:text="${t.dueDate}"></td>
+                    <td th:text="${t.status}"></td>
+                    <td th:text="${t.priority}"></td>
+
+                    <td>
+                        <a class="btn btn-warning btn-sm"
+                           th:href="@{/todos/edit/{id}(id=${t.id})}"
+                           th:text="#{edit}">
+                        </a>
+
+                        <a class="btn btn-danger btn-sm"
+                           th:href="@{/todos/delete/{id}(id=${t.id})}"
+                           onclick="return confirm('Are you sure?')"
+                           th:text="#{delete}">
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>

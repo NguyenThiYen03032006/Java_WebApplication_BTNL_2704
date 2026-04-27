@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="#{title}"></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+
+    <!-- đổi ngôn ngữ -->
+    <div class="text-right">
+        <a href="?lang=vi">VI</a> | <a href="?lang=en">EN</a>
+    </div>
+
+    <h2 class="text-center mb-4" th:text="#{form.title}"></h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form th:action="@{/todos/form}" method="post" th:object="${todo}">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-group">
+                    <label th:text="#{content}"></label>
+                    <input type="text" class="form-control" th:field="*{content}">
+                    <small class="text-danger" th:errors="*{content}"></small>
+                </div>
+
+                <div class="form-group">
+                    <label th:text="#{dueDate}"></label>
+                    <input type="date" class="form-control"
+                           th:field="*{dueDate}"
+                           th:value="${#temporals.format(todo.dueDate, 'yyyy-MM-dd')}">
+                    <small class="text-danger" th:errors="*{dueDate}"></small>
+                </div>
+
+                <div class="form-group">
+                    <label th:text="#{status}"></label>
+                    <select class="form-control" th:field="*{status}">
+                        <option value="PENDING">PENDING</option>
+                        <option value="DONE">DONE</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label th:text="#{priority}"></label>
+                    <select class="form-control" th:field="*{priority}">
+                        <option value="LOW">LOW</option>
+                        <option value="MEDIUM">MEDIUM</option>
+                        <option value="HIGH">HIGH</option>
+                    </select>
+                </div>
+
+                <div class="d-flex">
+                    <button class="btn btn-primary" th:text="#{save}"></button>
+                    <a class="btn btn-secondary ml-2" th:href="@{/todos/list}" th:text="#{back}"></a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>
